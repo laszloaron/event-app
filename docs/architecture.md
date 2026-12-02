@@ -55,6 +55,7 @@ eventapp/
     inbox/         Notification, router
     moderation/    AuditLog, admin routers
     test/          all backend tests
+  e2e/             Playwright end-to-end tests
 ```
 Each domain app is split into `models.py` / `selectors.py` (reads) / `services.py` (writes, business rules) / `schemas.py` (Ninja I/O) / `views.py` (thin routers).
 All backend tests live in one folder, `backend/test/` (files `test_<layer>_<app>.py`). Grounding: one place to find every test; it sits inside `backend/` so it ships in the image and `manage.py test` discovers it without extra mounts.
@@ -203,4 +204,9 @@ Auth legend: **P** public · **U** any logged-in non-admin · **O** organizer (o
 - `docker compose up --build` → `http://localhost` serves SPA; `http://localhost/api/v1/docs` shows Ninja OpenAPI.
 - `docker compose exec backend python manage.py test` — pytest/Django tests per story: radius/ongoing/ended filter, count consistency, duplicate RSVP & capacity race, draft vs publish validation, admin restrictions (403), notification + audit creation.
 - API tests (`backend/test/test_api_*.py`) were written before the endpoints, as the contract (TDD), and now all pass. The capacity race is tested with two concurrent threads (`test_services_events.py`). Grounding: the interface was fixed and reviewable first, then every story's ACs were checked over real HTTP.
+- End-to-end tests (`e2e/`, **Playwright**, TypeScript): check the main behaviour of the user stories in a real browser (not US-13 and US-15). Grounding:
+  - *Playwright*: several logged-in people in one test (US-06/10/18/21), fake location (US-01/04) and time zone (AC 5), phone and desktop sizes.
+  - *Own folder*: it tests the whole stack, and its packages stay out of the frontend image. It is a development dependency only.
+  - *Own stack* (`docker compose -p eventmap-e2e`, same compose file): a separate database volume, so tests can empty it without touching normal data. No new service or container type. Both stacks publish port 80, so only one runs at a time.
+  - *Written from `docs/`, not from the code*: so a difference between app and docs shows up as a failing test.
 - Manual smoke: register → request organizer → approve as admin → create/publish → RSVP from second user → edit (inbox diff) → cancel (card shows Cancelled, gone from `/events`).

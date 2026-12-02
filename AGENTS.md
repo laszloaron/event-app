@@ -7,7 +7,7 @@ EventMap is a mobile-first web app for discovering local sports events on a map.
 - [docs/architecture.md](docs/architecture.md): containers, data model, API endpoints and the reason for each. **Structure.**
 - [docs/specification.md](docs/specification.md): original goals, roles and acceptance criteria.
 - [docs/ui_design.md](docs/ui_design.md): style tokens, reusable components, screen layouts. **Look.**
-- `backend/AGENTS.md`, `frontend/AGENTS.md`: side-specific rules. This file holds only what applies to the whole repo.
+- `backend/AGENTS.md`, `frontend/AGENTS.md`, `e2e/AGENTS.md`: side-specific rules. This file holds only what applies to the whole repo.
 
 ## Working rules
 - Every decision needs a reason: cite a user story (`US-06`), an acceptance criterion or `architecture.md`. If a change departs from the docs, update the doc in the same change.
@@ -34,6 +34,7 @@ eventapp/
     common/                  shared base classes, permission helpers, diff util
     accounts/ events/ inbox/ moderation/     domain apps
     test/                    all backend tests: test_<layer>_<app>.py
+  e2e/                       Playwright tests of the whole app, one file per user story
 ```
 Every domain app uses the same layers:
 | File | Responsibility |
@@ -44,7 +45,7 @@ Every domain app uses the same layers:
 | `schemas.py` | Ninja (Pydantic) input validation and output shape only. |
 | `views.py` | Thin Ninja `Router` endpoints: permission → schema → selector/service → response. |
 
-Tests do not live in the apps: they all go in `backend/test/`, one file per layer and app, with test names that cite the user story (`test_us06_duplicate_rsvp_rejected`).
+Backend tests do not live in the apps: they all go in `backend/test/`, one file per layer and app, with test names that cite the user story (`test_us06_duplicate_rsvp_rejected`).
 
 ## Logging
 - Every container logs to **stdout/stderr**; no container writes its own log file.
@@ -67,5 +68,6 @@ docker compose down       # stop
 docker compose exec backend python manage.py makemigrations
 docker compose exec backend python manage.py migrate     # also runs automatically on backend start
 docker compose exec backend python manage.py test
+cd e2e && npx playwright test   # end-to-end tests; start the test stack first, see e2e/AGENTS.md
 ```
 App: http://localhost · Health: http://localhost/api/health · API docs: http://localhost/api/v1/docs
