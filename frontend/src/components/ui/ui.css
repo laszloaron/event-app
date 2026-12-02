@@ -1,0 +1,423 @@
+/* Shared styling for reusable UI primitive components (docs/ui_design.md §3.1). */
+
+/* --- Button --- */
+.em-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.em-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.em-btn--sm {
+  height: 36px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-meta-size);
+}
+
+.em-btn--md {
+  height: var(--touch-min);
+  padding: 0 18px;
+  font-size: var(--text-body-size);
+}
+
+.em-btn--lg {
+  height: 48px;
+  width: 100%;
+  padding: 0 var(--space-5);
+  font-size: 15px;
+}
+
+.em-btn--icon {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+.em-btn--primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+.em-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.em-btn--success {
+  background: var(--color-success);
+  color: #ffffff;
+}
+.em-btn--success:hover:not(:disabled) {
+  background: #047857;
+}
+
+.em-btn--secondary {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.em-btn--secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.em-btn--outline {
+  background: var(--bg-surface);
+  border-color: var(--border-input);
+  color: var(--text-primary);
+}
+.em-btn--outline:hover:not(:disabled) {
+  background: var(--bg-canvas);
+  border-color: #94a3b8;
+}
+
+.em-btn--danger {
+  background: var(--bg-surface);
+  border-color: #fecaca;
+  color: var(--color-danger);
+}
+.em-btn--danger:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+
+.em-btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.em-btn--ghost:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* --- Badge --- */
+.em-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption-size);
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.em-badge--sport {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.em-badge--free,
+.em-badge--paid-user,
+.em-badge--approved {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.em-badge--paid-price {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+}
+
+.em-badge--ongoing,
+.em-badge--pending {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.em-badge--cancelled,
+.em-badge--rejected {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.em-badge--draft {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.em-badge--info {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.em-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: em-pulse 1.8s infinite;
+}
+
+.em-counter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-danger);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --- FormField & Inputs --- */
+.em-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.em-field-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.em-field-label {
+  font-size: var(--text-meta-size);
+  line-height: var(--text-meta-lh);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.em-field-optional {
+  font-size: var(--text-caption-size);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.em-input,
+.em-select,
+.em-textarea {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: var(--text-body-size);
+  transition: border-color 0.15s ease;
+}
+
+.em-input,
+.em-select {
+  height: var(--touch-min);
+  padding: 0 var(--space-3);
+}
+
+.em-textarea {
+  min-height: 96px;
+  padding: 10px var(--space-3);
+  resize: vertical;
+  line-height: var(--text-body-lh);
+}
+
+.em-input::placeholder,
+.em-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.em-input--error,
+.em-select--error,
+.em-textarea--error {
+  border-width: 1.5px;
+  border-color: var(--color-danger);
+}
+
+.em-field-helper {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-lh);
+  color: var(--text-secondary);
+}
+
+.em-field-error {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-lh);
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.em-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  cursor: pointer;
+  user-select: none;
+}
+
+.em-checkbox-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-input);
+  background: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.em-checkbox-box--checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+/* --- SegmentedControl --- */
+.em-segmented {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-subtle);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  gap: 4px;
+  width: 100%;
+}
+
+.em-segmented-item {
+  flex: 1;
+  min-height: 36px;
+  padding: 6px var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-meta-size);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.em-segmented-item--active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* --- Modal --- */
+.em-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.em-modal-dialog {
+  width: 100%;
+  max-width: var(--container-modal);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.em-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.em-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* --- AlertBanner --- */
+.em-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--text-body-size);
+}
+
+.em-alert-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.em-alert--danger {
+  background: var(--color-danger-soft);
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.em-alert--warning {
+  background: var(--color-warning-soft);
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.em-alert--success {
+  background: var(--color-success-soft);
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.em-alert--info {
+  background: var(--color-primary-soft);
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+/* --- EmptyState --- */
+.em-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: 40px var(--space-6);
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.em-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.em-empty-text {
+  font-size: var(--text-body-size);
+  color: var(--text-secondary);
+}

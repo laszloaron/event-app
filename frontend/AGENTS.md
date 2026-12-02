@@ -4,6 +4,8 @@ Applies on top of the root [AGENTS.md](../AGENTS.md).
 
 ## Stack
 - React + **TypeScript** (strict) built with Vite; `npm run build` runs `tsc --noEmit` first, so type errors fail the image build.
+- Map & clustering: `leaflet` + `leaflet.markercluster` (US-01, US-09, US-13; reason recorded in `docs/architecture.md`).
+- Visual layout & component structure: [docs/ui_design.md](../docs/ui_design.md); session/role state lives in `src/context/AuthContext.tsx` and API calls in `src/api/`.
 - Served by nginx (`nginx.conf`): `/api/*` is proxied to `backend:8000`, and every other path falls back to `index.html` (Single Page Application routing).
 - Add a dependency (e.g. Leaflet for US-01) only when a story needs it, and record the reason in `docs/architecture.md`.
 

@@ -1,0 +1,77 @@
+/* Centralized design tokens for EventMap (docs/ui_design.md §2). */
+:root {
+  /* Fonts */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Typography scale */
+  --text-h1-size: 24px;
+  --text-h1-lh: 32px;
+  --text-h2-size: 18px;
+  --text-h2-lh: 26px;
+  --text-h3-size: 16px;
+  --text-h3-lh: 22px;
+  --text-body-size: 14px;
+  --text-body-lh: 21px;
+  --text-meta-size: 13px;
+  --text-meta-lh: 18px;
+  --text-caption-size: 12px;
+  --text-caption-lh: 16px;
+
+  /* Colors */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+
+  --color-success: #059669;
+  --color-success-soft: #ecfdf5;
+
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+
+  --border-default: #e2e8f0;
+  --border-input: #cbd5e1;
+  --border-focus: #2563eb;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-sheet: 20px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.14);
+
+  /* Layout & Touch targets */
+  --touch-min: 44px;
+  --top-bar-desktop: 60px;
+  --top-bar-mobile: 52px;
+  --bottom-bar-mobile: 60px;
+  --container-list: 720px;
+  --container-form: 680px;
+  --container-card: 560px;
+  --container-account: 520px;
+  --container-modal: 440px;
+  --container-auth: 400px;
+}
