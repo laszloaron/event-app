@@ -77,6 +77,8 @@
 /* --- MapCanvas (Discovery & Pin-Picker visual shell) --- */
 .em-map-frame {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   width: 100%;
   overflow: hidden;
   background: #eaf0f6;

@@ -113,7 +113,13 @@ export function EventForm({ mode, initialEvent, onNavigate }: EventFormProps) {
     }
   }
   for (const link of socialLinks) {
-    if (link.url.trim() && !isValidHttpUrl(link.url.trim())) {
+    const hasLabel = link.label.trim().length > 0;
+    const hasUrl = link.url.trim().length > 0;
+    if (hasLabel !== hasUrl) {
+      formatErrors.social_links = "Provide both a label and a URL for each social link";
+      break;
+    }
+    if (hasUrl && !isValidHttpUrl(link.url.trim())) {
       formatErrors.social_links = "Every social link must be a valid URL";
       break;
     }
@@ -151,7 +157,7 @@ export function EventForm({ mode, initialEvent, onNavigate }: EventFormProps) {
       lng: pinPos?.lng ?? null,
       price_amount: priceType === "paid" && priceAmount.trim() ? priceAmount.trim() : null,
       price_currency: priceType === "paid" && priceCurrency.trim() ? priceCurrency.trim() : null,
-      ticket_url: priceType === "paid" ? ticketUrl.trim() || null : "",
+      ticket_url: priceType === "paid" ? ticketUrl.trim() || null : null,
       registration_url: registrationUrl.trim() || null,
       capacity: capacity.trim() ? Number(capacity.trim()) : null,
       description: description.trim() || null,
@@ -164,6 +170,8 @@ export function EventForm({ mode, initialEvent, onNavigate }: EventFormProps) {
     if (err instanceof ApiError) {
       if (err.field) {
         setServerFieldErrors({ [err.field]: err.detail });
+        // Also surface an alert if the failing field is currently hidden or off-screen
+        setGeneralError(`${err.field}: ${err.detail}`);
       } else {
         setGeneralError(err.detail);
       }
@@ -618,7 +626,15 @@ export function EventForm({ mode, initialEvent, onNavigate }: EventFormProps) {
               </Button>
             )}
           </div>
-          <div style={{ display: "flex", gap: "var(--space-2)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
+            {missingRequired && (
+              <span
+                className="em-desktop-only"
+                style={{ fontSize: "var(--text-caption-size)", color: "var(--text-muted)" }}
+              >
+                Fill all * fields &amp; map pin to publish
+              </span>
+            )}
             <Button
               variant="outline"
               size="md"

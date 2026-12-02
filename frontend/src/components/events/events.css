@@ -82,7 +82,7 @@
 .em-filter-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 1100;
   background: rgba(15, 23, 42, 0.35);
   display: flex;
   align-items: flex-end;
@@ -170,7 +170,7 @@
 .em-card-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 1200;
   background: rgba(15, 23, 42, 0.52);
   display: flex;
   align-items: flex-end;
