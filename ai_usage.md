@@ -56,10 +56,10 @@ My execution plan is the following:
 
 #### Claude Code
 Claude did not recognise every component from the user stories and the spec, so for example the login and register pages were not defined. I collected the main components, said explicitly what they are, and had to correct the plan.
-After the second step, Claude decided to implement and use Playwright tests, but I did not give this instruction to him. I wanted to do it separately, after the app was ready. I asked why he did it and he answered. This solution is on the *backend-interface-stubs* branch.
+After the second step, Claude decided to implement and use throwaway check scripts tests, but I did not give this instruction to him. . This solution is on the *cc-dev* branch.
 
 #### Antigravity
-It will be on the branch *ag-frontend*.
+It this can be found on the branch *ag-frontend*. I recreated the whole frontend with the antygravity. Google's one of the best model was used, while the implementation, the Hydrogen with high effort. The prompts were the same, i asked to createa  plan, then the look, and then the frontend logic. This tine i included in the first promtt, what are the main components. The agent executed very well, the look was slightly different, but it was working except one function. The organisers weren't able to publish event or save them as a draft, this was a quite fatal error. I had to reinstruct the model, tho fix it. (There were no end to end testcases, to execute, but still, it a huge mistake) Claude Code had the same conditions.
 
 ## Summary
 In my opinion, agentic code generation is very good, especially for non-complex apps with a few technologies, but as the used stack grows, the agent can sometimes lose the scope and provide a solution that is not the most optimal. You still have to make the main decisions and understand the tools and architectures to be able to make a detailed spec and choose from the technologies. If you let the agent decide them, I think the solution would not be optimal, but still usable.
